@@ -23,12 +23,13 @@ web aesthetics. Best viewed at 800×600 (but it works at any res, obviously).
 - **Neon dark mode** — when your OS is in dark mode, it switches to a
   neon-pink-on-plum variant.
 
-## Install (Chrome / Brave / Vivaldi)
+## Install (Chrome / Brave / Vivaldi / Opera)
 
 ### From a release zip
 1. Download a zip from the [Releases page](../../releases) and unzip it.
-2. Open `chrome://extensions` (or `brave://extensions` / Vivaldi's
-game menu → **Extensions → Manage extensions**).
+2. Open `chrome://extensions` (or `brave://extensions`,
+   `opera://extensions`, or Vivaldi's game menu → **Extensions →
+   Manage extensions**).
 3. Turn on **Developer mode** (top-right).
 4. Click **Load unpacked** and select the unzipped folder.
 5. Go to [youtube.com](https://www.youtube.com). It's pink now.
