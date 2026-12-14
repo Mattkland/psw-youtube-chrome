@@ -23,12 +23,19 @@ web aesthetics. Best viewed at 800×600 (but it works at any res, obviously).
 - **Neon dark mode** — when your OS is in dark mode, it switches to a
   neon-pink-on-plum variant.
 
-## Install (unpacked)
+## Install (Chrome / Brave / Vivaldi)
 
-1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
-2. Turn on **Developer mode** (top-right).
-3. Click **Load unpacked** and select this folder (`panty-stocking-youtube/`).
-4. Go to [youtube.com](https://www.youtube.com). It's pink now.
+### From a release zip
+1. Download a zip from the [Releases page](../../releases) and unzip it.
+2. Open `chrome://extensions` (or `brave://extensions` / Vivaldi's
+game menu → **Extensions → Manage extensions**).
+3. Turn on **Developer mode** (top-right).
+4. Click **Load unpacked** and select the unzipped folder.
+5. Go to [youtube.com](https://www.youtube.com). It's pink now.
+
+> "Load unpacked" is how Chrome-family browsers install extensions from
+> a folder — it's permanent (survives restarts), it just isn't listed in
+> the Chrome Web Store.
 
 ## Usage
 
