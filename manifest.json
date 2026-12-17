@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Panty & Stocking YouTube",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Restyles YouTube with a Panty & Stocking with Garterbelt x early-2000s web aesthetic. Candy pink, checkerboard, halos, sparkles!!",
   "permissions": ["storage"],
   "content_scripts": [
