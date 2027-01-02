@@ -17,7 +17,7 @@
   // far more reliable than a 750 KB base64 data-uri.
   const ART_URL = chrome.runtime.getURL('keyart.jpg');
   const PINK = '#ff8fc0';
-  const VERSION = 'v68-optimized'; // v68: CPU optimization - change detection, adaptive intervals, reduced walks
+  const VERSION = 'v69-search'; // v68: CPU optimization - change detection, adaptive intervals, reduced walks
 
   let link = null;
   let decor = null;
@@ -2300,6 +2300,13 @@
     applyArt();
     startFeedWatcher();
     console.log('[PSW] Panty & Stocking theme ' + VERSION + ' active');
+    console.log('[PSW] paintSearchBox exists: ' + typeof paintSearchBox);
+    try {
+      paintSearchBox();
+      console.log('[PSW] paintSearchBox() ran successfully');
+    } catch(e) {
+      console.error('[PSW] paintSearchBox() ERROR:', e);
+    }
     // second pass: YouTube keeps rendering its shells for a while;
     // catch any late opaque layer, then run the gray hunter.
     setTimeout(applyArt, 2500);
