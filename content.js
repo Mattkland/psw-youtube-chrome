@@ -1097,64 +1097,56 @@
 
 
 
+
   // ---------------- search box: colored placeholder + magnifier ----
-  // The "Search or ask a question" placeholder and the magnifier
-  // icon get theme-colored text with a dark outline so they pop
-  // against any wallpaper. Walks ALL shadow roots to find the
-  // actual <input> element (2026 YouTube nests it deep).
   const SEARCH_INK = '#ff2e92';
   const SEARCH_OUTLINE = '0 0 3px rgba(0,0,0,0.85), 1px 1px 2px rgba(0,0,0,0.7)';
 
   function paintSearchBox() {
     if (!document.body) return 0;
-    console.log('[PSW] ' + VERSION + ' paintSearchBox() called');
     let n = 0;
+    const found = [];
 
     // Walk EVERY shadow root in the page looking for search inputs
-    const walkAll = (root) => {
-      if (!root.querySelectorAll) return;
-      // Find all inputs / text areas
+    const walkAll = (root, depth) => {
+      if (!root.querySelectorAll || depth > 15) return;
       for (const el of root.querySelectorAll('input, textarea')) {
-        const tag = (el.tagName || '').toLowerCase();
         const ph = el.getAttribute('placeholder') || '';
+        const tag = el.tagName;
         const parent = el.parentElement;
-        const pcls = parent ? (parent.className && typeof parent.className === 'string' ? parent.className : '') : '';
-        const gcls = el.getAttribute('class') || '';
-        // Match: has a placeholder, or lives in a searchbox container
+        const ptag = parent ? parent.tagName : '';
+        const pcls = parent && parent.className && typeof parent.className === 'string' ? parent.className.substring(0, 60) : '';
+        const ec = el.className && typeof el.className === 'string' ? el.className.substring(0, 60) : '';
+        found.push({ tag, ph: ph.substring(0, 40), ptag, pcls, ec });
         if (ph && ph.length > 0) {
           el.style.setProperty('color', SEARCH_INK, 'important');
           el.style.setProperty('caret-color', SEARCH_INK, 'important');
           n++;
         }
-        if (/searchbox|search-?input|search-?icon/i.test(pcls + ' ' + gcls)) {
+      }
+      // Also check yt-text-input and similar wrappers
+      for (const el of root.querySelectorAll('[placeholder]')) {
+        const ph = el.getAttribute('placeholder') || '';
+        if (ph.length > 0 && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+          found.push({ tag: el.tagName, ph: ph.substring(0, 40), note: 'non-input placeholder' });
           el.style.setProperty('color', SEARCH_INK, 'important');
-          el.style.setProperty('caret-color', SEARCH_INK, 'important');
           n++;
         }
       }
-      // Magnifier / search icons: svg, img, or background-image sprites
       for (const el of root.querySelectorAll('*')) {
-        const tag = (el.tagName || '').toLowerCase();
-        if (tag === 'svg' || tag === 'img') {
-          const cls = (el.className && typeof el.className === 'string') ? el.className : '';
-          const parent = el.parentElement;
-          const pcls = parent ? (parent.className && typeof parent.className === 'string' ? parent.className : '') : '';
-          if (/search|magnifier/i.test(cls + ' ' + pcls)) {
-            el.style.setProperty('filter',
-              'drop-shadow(0 0 2px rgba(0,0,0,0.85)) drop-shadow(1px 1px 1px rgba(0,0,0,0.6))',
-              'important');
-            n++;
-          }
-        }
-        // Recurse into shadow roots
-        if (el.shadowRoot) walkAll(el.shadowRoot);
+        if (el.shadowRoot) walkAll(el.shadowRoot, depth + 1);
       }
     };
 
-    walkAll(document);
+    walkAll(document, 0);
 
+    console.log('[PSW] ' + VERSION + ' search box diagnostic:');
+    console.log('[PSW] ' + VERSION + '   elements found: ' + found.length + ', painted: ' + n);
+    for (const f of found) {
+      console.log('[PSW] ' + VERSION + '   ' + JSON.stringify(f));
+    }
     if (n) console.log('[PSW] ' + VERSION + ' search box: ' + n + ' element(s) painted ✓');
-    else console.log('[PSW] ' + VERSION + ' search box: no inputs found');
+    else console.log('[PSW] ' + VERSION + ' search box: NO INPUTS FOUND');
     return n;
   }
 
